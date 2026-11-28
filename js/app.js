@@ -31,7 +31,7 @@ function getSuciWhatsAppConfirmationUrl(data = {}) {
 // ============================================================
 // BATAS WAKTU PEMESANAN TIKET ONLINE (ORDER DEADLINE)
 // ============================================================
-const ORDER_DEADLINE = new Date("2026-11-24T23:59:59+07:00");
+const ORDER_DEADLINE = new Date("2026-11-29T09:00:00+07:00");
 
 function isOrderClosed() {
   return new Date().getTime() > ORDER_DEADLINE.getTime();
@@ -78,7 +78,7 @@ function checkAndApplyOrderDeadline(forceClosed = null) {
 
     // Sidebar Deadline Text
     if (sidebarDeadline) {
-      sidebarDeadline.innerHTML = `<span class="text-red-400 font-semibold">🔒 Pemesanan Ditutup (Batas akhir: 24 November 2026)</span>`;
+      sidebarDeadline.innerHTML = `<span class="text-red-400 font-semibold">🔒 Pemesanan Ditutup (Batas akhir: 29 November 2026 pukul 09:00 WIB)</span>`;
       sidebarDeadline.className = "px-3.5 py-2.5 rounded-xl bg-red-950/40 border border-red-500/40 text-xs text-center font-sans";
     }
 
@@ -790,7 +790,7 @@ async function handleOrderSubmit(e) {
   e.preventDefault();
 
   if (isOrderClosed()) {
-    alert("Mohon maaf, pemesanan tiket online telah resmi ditutup pada 24 November 2026 pukul 23:59 WIB.");
+    alert("Mohon maaf, pemesanan tiket online telah resmi ditutup pada 29 November 2026 pukul 09:00 WIB.");
     checkAndApplyOrderDeadline(true);
     return;
   }
